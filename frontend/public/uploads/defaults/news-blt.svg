@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <circle cx="670" cy="100" r="110" fill="#ffffff" opacity="0.08"/>
+  <circle cx="140" cy="370" r="140" fill="#ffffff" opacity="0.08"/>
+  <rect x="65" y="130" width="670" height="190" rx="22" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
+  <text x="400" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#ffffff">BALAI PEKON WAY SINDI HANUAN</text>
+  <text x="400" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#e0f2fe">Penyaluran Bantuan &amp; Pelayanan Warga</text>
+</svg>

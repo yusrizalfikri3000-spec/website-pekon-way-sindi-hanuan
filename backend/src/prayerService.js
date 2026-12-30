@@ -90,7 +90,7 @@ async function resolveCityIdFromKabupaten(kabupaten) {
 }
 
 async function getAutomaticPrayerTimes({ forceRefresh = false } = {}) {
-  const settings = getAllSettings();
+  const settings = await getAllSettings();
   const config = settings.prayer_config || {
     mode: 'auto',
     city_id: '1008',
@@ -138,7 +138,7 @@ async function getAutomaticPrayerTimes({ forceRefresh = false } = {}) {
       const found = await resolveCityIdFromKabupaten(settings.kabupaten);
       if (found) {
         targetCityId = String(found.id);
-        upsertSetting(
+        await upsertSetting(
           'prayer_config',
           { ...config, city_id: targetCityId, city_name: found.lokasi },
           'modules'
@@ -163,9 +163,9 @@ async function getAutomaticPrayerTimes({ forceRefresh = false } = {}) {
       lat,
       lng,
     };
-    upsertSetting('prayer_cache', cachedPayload, 'modules');
+    await upsertSetting('prayer_cache', cachedPayload, 'modules');
     return { ...cachedPayload, mode: 'auto' };
-  } catch (err) {
+  } catch {
     if (cache && cache.subuh) {
       return { ...cache, mode: 'auto', stale: true };
     }

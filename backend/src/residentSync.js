@@ -1,4 +1,4 @@
-const { db } = require('./db');
+const db = require('./db');
 
 function computeAge(birthDateStr) {
   if (!birthDateStr) return 25;
@@ -51,16 +51,11 @@ const CATEGORY_ORDER = {
   warga_negara: ['Warga Negara Indonesia (WNI)', 'Warga Negara Asing (WNA)'],
 };
 
-function syncPekonDataFromResidents() {
-  const residents = db.prepare("SELECT * FROM residents WHERE status = 'aktif'").all();
-  const hamlets = db.prepare('SELECT * FROM hamlets ORDER BY sort_order ASC, id ASC').all();
+async function syncPekonDataFromResidents() {
+  const residents = await db.all("SELECT * FROM residents WHERE status = 'aktif'");
+  const hamlets = await db.all('SELECT * FROM hamlets ORDER BY sort_order ASC, id ASC');
 
-  db.exec('BEGIN');
-  try {
-    // 1. Update each hamlet (Pemangku) totals from active residents
-    const updateHamlet = db.prepare(
-      'UPDATE hamlets SET male_count = ?, female_count = ?, kk_count = ?, rt_count = ? WHERE id = ?'
-    );
+  await db.transaction(async (tx) => {
     for (const h of hamlets) {
       const inHamlet = residents.filter((r) => Number(r.hamlet_id) === Number(h.id));
       let male = 0;
@@ -76,14 +71,11 @@ function syncPekonDataFromResidents() {
       }
 
       const rtCount = rtSet.size > 0 ? rtSet.size : h.rt_count;
-      updateHamlet.run(male, female, kkSet.size, rtCount, h.id);
+      await tx.run(
+        'UPDATE hamlets SET male_count = ?, female_count = ?, kk_count = ?, rt_count = ? WHERE id = ?',
+        [male, female, kkSet.size, rtCount, h.id]
+      );
     }
-
-    // 2. Rebuild all 6 population_stats categories
-    const delCat = db.prepare('DELETE FROM population_stats WHERE category = ?');
-    const insStat = db.prepare(
-      'INSERT INTO population_stats (category, label, male_count, female_count, total_count, sort_order) VALUES (?, ?, ?, ?, ?, ?)'
-    );
 
     const extractors = {
       jenis_kelamin: (r) => (r.gender === 'Perempuan' ? 'Perempuan' : 'Laki-Laki'),
@@ -114,24 +106,22 @@ function syncPekonDataFromResidents() {
         else entry.male++;
       }
 
-      delCat.run(category);
+      await tx.run('DELETE FROM population_stats WHERE category = ?', [category]);
       let order = 1;
       for (const [label, counts] of buckets.entries()) {
         const total = counts.male + counts.female;
-        insStat.run(category, label, counts.male, counts.female, total, order++);
+        await tx.run(
+          'INSERT INTO population_stats (category, label, male_count, female_count, total_count, sort_order) VALUES (?, ?, ?, ?, ?, ?)',
+          [category, label, counts.male, counts.female, total, order++]
+        );
       }
     }
+  });
 
-    db.exec('COMMIT');
-
-    return {
-      total_active_residents: residents.length,
-      hamlets: db.prepare('SELECT * FROM hamlets ORDER BY sort_order ASC, id ASC').all(),
-    };
-  } catch (err) {
-    db.exec('ROLLBACK');
-    throw err;
-  }
+  return {
+    total_active_residents: residents.length,
+    hamlets: await db.all('SELECT * FROM hamlets ORDER BY sort_order ASC, id ASC'),
+  };
 }
 
 module.exports = {

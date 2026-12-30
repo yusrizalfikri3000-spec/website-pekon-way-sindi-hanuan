@@ -36,13 +36,22 @@ npm run dev
 - Frontend Vite: `http://localhost:5173`
 - Backend API Express: `http://localhost:5000`
 
-### Deploy Online (Akses Publik) dari GitHub
-Karena website ini memiliki backend Node.js (`Express` + `SQLite` + `Admin CMS`), deploy repository ini ke layanan hosting Node.js seperti **Render** (file `render.yaml` sudah tersedia) atau **Railway**:
-1. Login ke [Render](https://render.com) menggunakan akun GitHub.
-2. Pilih **New + -> Blueprint** atau **Web Service**, lalu pilih repository `website-pekon-way-sindi-hanuan`.
-3. Build Command: `npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build`
-4. Start Command: `npm start`
-5. Tambahkan environment variable `NODE_VERSION=24.0.0` dan `PEKON_JWT_SECRET`.
+### Deploy Online Gratis (Vercel + Supabase, Tanpa Kartu Kredit)
+Project ini sudah siap dijalankan di **Vercel** (Serverless API + React Frontend) dengan database **Supabase (PostgreSQL + Storage)** secara gratis tanpa kartu kredit:
+
+1. **Buat Database di Supabase (Gratis)**:
+   - Buka [supabase.com](https://supabase.com), login menggunakan GitHub, lalu klik **New Project**.
+   - Masuk ke **Project Settings → Database → Connection string (URI)** (pilih **Transaction Pooler** port `6543` agar optimal untuk Vercel Serverless) dan salin `DATABASE_URL`.
+   - *(Opsional untuk upload file gambar)*: Masuk ke **Project Settings → API**, salin **Project URL** (`SUPABASE_URL`) dan **service_role secret** (`SUPABASE_SERVICE_ROLE_KEY`).
+   - *(Catatan: Semua tabel & data awal Pekon Way Sindi Hanuan dibuat otomatis oleh aplikasi saat pertama kali dibuka, atau Anda juga dapat menjalankan `supabase/schema.sql` di SQL Editor Supabase).*
+2. **Deploy di Vercel (Gratis)**:
+   - Buka [vercel.com](https://vercel.com), login menggunakan GitHub, klik **Add New → Project**, lalu import repository **`website-pekon-way-sindi-hanuan`**.
+   - Pada bagian **Environment Variables**, tambahkan:
+     - `DATABASE_URL` = *(paste connection string Supabase)*
+     - `PEKON_JWT_SECRET` = *(isi teks rahasia acak panjang)*
+     - `SUPABASE_URL` = *(opsional, Project URL Supabase)*
+     - `SUPABASE_SERVICE_ROLE_KEY` = *(opsional, service_role key Supabase)*
+   - Klik **Deploy**. Website publik dan `/admin` langsung online 24 jam!
 
 ## Akun Login Admin Default
 - **URL Admin**: `/admin/login`
