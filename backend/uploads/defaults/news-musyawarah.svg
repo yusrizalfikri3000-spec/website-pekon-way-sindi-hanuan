@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f766e"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#g2)"/>
+  <rect x="70" y="120" width="660" height="210" rx="24" fill="#ffffff" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="400" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#fef3c7">MUSYAWARAH PERENCANAAN PEKON</text>
+  <text x="400" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#e2e8f0">Transparansi Pembangunan &amp; APBP Way Sindi Hanuan</text>
+</svg>

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: pekon-way-sindi-hanuan
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.0.0
+      - key: PEKON_JWT_SECRET
+        generateValue: true

@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --pekon-primary: #0f766e;
+  --pekon-secondary: #0284c7;
+  --pekon-accent: #d97706;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.bg-pekon-primary {
+  background-color: var(--pekon-primary);
+}
+.text-pekon-primary {
+  color: var(--pekon-primary);
+}
+.border-pekon-primary {
+  border-color: var(--pekon-primary);
+}
+.bg-pekon-secondary {
+  background-color: var(--pekon-secondary);
+}
+.text-pekon-secondary {
+  color: var(--pekon-secondary);
+}
+.bg-pekon-accent {
+  background-color: var(--pekon-accent);
+}
+.text-pekon-accent {
+  color: var(--pekon-accent);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Leaflet map container fix */
+.leaflet-container {
+  z-index: 10;
+  font-family: inherit;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

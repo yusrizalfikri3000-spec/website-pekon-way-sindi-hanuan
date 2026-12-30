@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs><linearGradient id="umkm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#0f766e"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#umkm)"/>
+  <rect x="50" y="70" width="500" height="260" rx="20" fill="#ffffff" fill-opacity="0.14"/>
+  <text x="300" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ffffff">PRODUK UMKM PEKON</text>
+  <text x="300" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#fef3c7">Way Sindi Hanuan • Karya Penggawa</text>
+</svg>

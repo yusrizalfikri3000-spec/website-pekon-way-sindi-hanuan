@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+backend/database/*.sqlite*
+backend/uploads/*
+!backend/uploads/defaults/
+.env
+*.log
+.DS_Store
+Thumbs.db
